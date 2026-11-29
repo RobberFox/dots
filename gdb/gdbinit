@@ -1,0 +1,2 @@
+source /home/robert/dotsFox/gdb/helpers.py
+handle SIGABRT stop print nopass
