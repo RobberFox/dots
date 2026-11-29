@@ -168,8 +168,8 @@ if [[ -n $DISPLAY ]]; then
 	bind -x '"\C-y": copy_line_to_x_clipboard' # binded to ctrl-y
 fi
 
-export EDITOR=nvim
-export VISUAL=nvim
+export EDITOR="nvim"
+export VISUAL="nvim"
 export MANPAGER='nvim +Man!'
 
 up ()
@@ -182,6 +182,7 @@ up ()
 }
 
 export PATH="$HOME/.config/nvm/versions/node/v22.9.0/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 export NVM_DIR="$HOME/.config/nvm"
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh" --no-use
@@ -191,3 +192,7 @@ export NVM_DIR="$HOME/.config/nvm"
 source ~/.obsidian_key.sh
 
 #. "$HOME/.cargo/env"
+
+export PATH=$PATH:/home/robert/.spicetify
+
+complete -C '/home/robert/.local/bin/aws_completer' aws

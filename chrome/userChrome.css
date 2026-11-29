@@ -49,6 +49,11 @@ toolbar#nav-bar {
 	padding: 0px !important;
 }
 
+.tabbrowser-tab { min-width: initial !important; }
+.tab-content { overflow: hidden !important; }
+
+#tabbrowser-arrowscrollbox::part(scrollbutton-up), #tabbrowser-arrowscrollbox::part(scrollbutton-down){display:none !important;}
+
 #history-panelmenu > image:nth-child(1), #fxa-toolbar-menu-button > stack:nth-child(1), #unified-extensions-button > image:nth-child(1) {
 	padding-top: 0px !important;
 	padding-bottom: 2px !important;
@@ -77,10 +82,10 @@ xul|findbar {
 
 :root {
 	--navbarWidth: 500px;
+	--urlbar-height: 18px !important;
 	--tab-min-height: 0 !important;
 	--tab-max-height: 20px !important;
 	--urlbar-min-height: 0px !important;
-	--urlbar-height: 20px !important;
 	--tab-border-radius: 0px !important;
 	--inline-tab-padding: 4px !important;
 	--splitter-width: 1px !important;
@@ -92,51 +97,52 @@ xul|findbar {
 .tab-content,
 .tab-background,
 .tab-label-container {
-  height: var(--tab-max-height);
+	height: var(--tab-max-height);
 }
 .tab-background {
-  margin: 0 !important;
+	margin: 0 !important;
 }
 
-#urlbar[breakout] {
+#urlbar {
 	height: 18px !important;
 }
 
-
 /* If the window is wider than 1000px, use flex layout */
-@media (min-width: 0px) {
-	#navigator-toolbox {
-		display: flex;
-		flex-direction: row-reverse;
-		flex-wrap: wrap;
-	}
+#navigator-toolbox {
+	display: flex;
+	flex-direction: row-reverse;
+	flex-wrap: wrap;
+}
 
-	/*  Url bar  */
-	#nav-bar {
-		order: 1;
-		width: var(--navbarWidth);
-	}
+#main-menubar {
+	display: none !important;
+}
 
-	/* Tab bar */
-	#titlebar {
-		order: 2;
-		width: calc(100vw - var(--navbarWidth) - 1px);
-	}
+/*  Url bar  */
+#nav-bar {
+	order: 1;
+	width: var(--navbarWidth);
+}
 
-	/* Bookmarks bar */
-	#PersonalToolbar {
-		order: 3;
-		width: 100%;
-	}
+/* Tab bar */
+#titlebar {
+	order: 2;
+	width: calc(100vw - var(--navbarWidth) - 1px);
+}
 
-	/* Fix urlbar sometimes being misaligned */
-	:root[uidensity="compact"] #urlbar {
-		--urlbar-toolbar-height: 20px !important;
-	}
+/* Bookmarks bar */
+#PersonalToolbar {
+	order: 3;
+	width: 100%;
+}
 
-	:root[uidensity="touch"] #urlbar {
-		--urlbar-toolbar-height: 20px !important;
-	}
+/* Fix urlbar sometimes being misaligned */
+:root[uidensity="compact"] #urlbar {
+	--urlbar-toolbar-height: 20px !important;
+}
+
+:root[uidensity="touch"] #urlbar {
+	--urlbar-toolbar-height: 20px !important;
 }
 
 /* NOTE: Remove UI elements */
@@ -150,7 +156,7 @@ xul|findbar {
 }
 
 #reload-button, #stop-button, #back-button, #forward-button, #star-button-box  {
-  display: none !important;
+	display: none !important;
 }
 
 .tab-close-button {
